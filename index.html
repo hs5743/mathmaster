@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>數學思維 RPG：MathMaster</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232f7d67'/%3E%3Cpath d='M15 44h34v7H15zM20 18h24v26H20z' fill='%23fff7dd'/%3E%3Cpath d='M26 24h12v6H26zM26 34h12v6H26z' fill='%23d49a2a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <section id="startScreen" class="start-screen">
+        <div class="start-art" aria-hidden="true">
+          <div class="tower"></div>
+          <div class="path"></div>
+          <div class="hero"></div>
+        </div>
+        <div class="start-panel">
+          <p class="eyebrow">MathMaster Chapter 1</p>
+          <h1>數學思維大廳</h1>
+          <p>進入四個闖關場景，收集線索、使用工具，完成第一章的思考訓練。</p>
+          <form id="nameForm" class="name-form">
+            <label for="playerName">冒險者姓名</label>
+            <div class="input-row">
+              <input id="playerName" maxlength="14" autocomplete="name" placeholder="請輸入姓名" />
+              <button type="submit">開始</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-screen hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">MathMaster</p>
+            <h1 id="screenTitle">數學思維大廳</h1>
+          </div>
+          <div class="top-actions">
+            <span id="playerBadge" class="player-badge"></span>
+            <button id="hallButton" type="button" class="secondary hidden">回大廳</button>
+            <button id="resetButton" type="button" class="danger">重置所有資料</button>
+          </div>
+        </header>
+
+        <section id="hallView" class="hall-view">
+          <div class="hall-map" aria-label="第一章主題大廳">
+            <div class="hall-center">
+              <span>第一章</span>
+              <strong>思考訓練之門</strong>
+            </div>
+            <div id="stageDoors" class="stage-doors"></div>
+          </div>
+          <aside class="status-panel">
+            <h2>任務進度</h2>
+            <p id="hallProgress"></p>
+            <div id="badgeList" class="badge-list"></div>
+            <button id="certificateButton" type="button" class="primary hidden">查看第一章證書</button>
+          </aside>
+        </section>
+
+        <section id="stageView" class="stage-view hidden">
+          <div class="scene-panel">
+            <div id="sceneMap" class="scene-map"></div>
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          </div>
+
+          <aside class="quest-panel">
+            <div class="panel-block">
+              <p class="eyebrow">完整題目</p>
+              <h2 id="stageTitle"></h2>
+              <p id="stageQuestion"></p>
+            </div>
+
+            <div class="panel-block">
+              <div class="block-heading">
+                <h3>已收集線索</h3>
+                <span id="clueCount"></span>
+              </div>
+              <ul id="clueList" class="clue-list"></ul>
+            </div>
+
+            <div class="panel-block">
+              <div class="block-heading">
+                <h3>思考工具</h3>
+                <button id="hintButton" type="button" class="secondary">給我提示</button>
+              </div>
+              <div id="toolArea" class="tool-area"></div>
+            </div>
+
+            <div id="answerArea" class="panel-block answer-area"></div>
+            <div id="strategyArea" class="panel-block strategy-area hidden"></div>
+          </aside>
+        </section>
+
+        <section id="certificateView" class="certificate-view hidden">
+          <article class="certificate">
+            <p class="eyebrow">MathMaster Chapter 1</p>
+            <h2>第一章過關證書</h2>
+            <p class="cert-name" id="certName"></p>
+            <p>已完成「數學思維大廳」第一章全部闖關任務。</p>
+            <div id="certStages" class="cert-stages"></div>
+            <div class="cert-strategy">
+              <span>本章常用策略</span>
+              <strong id="certStrategy"></strong>
+            </div>
+            <button id="certBackButton" type="button" class="primary">回到大廳</button>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
